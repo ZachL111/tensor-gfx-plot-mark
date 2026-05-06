@@ -1,0 +1,7 @@
+name,demand,capacity,latency,risk,weight,score,decision,reason
+baseline,68,82,15,14,9,101,review,graphics baseline scenario exercises the review path for bounded failure handling
+pressure,81,71,28,23,11,16,review,graphics pressure scenario exercises the review path for bounded failure handling
+surge,98,99,24,17,14,139,review,graphics surge scenario exercises the review path for bounded failure handling
+degraded,64,55,33,28,8,-93,review,graphics degraded scenario exercises the review path for bounded failure handling
+recovery,84,101,17,13,12,159,review,graphics recovery scenario exercises the review path for bounded failure handling
+boundary,71,86,24,16,9,63,review,graphics boundary scenario exercises the review path for bounded failure handling

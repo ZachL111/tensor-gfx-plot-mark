@@ -1,26 +1,36 @@
 # tensor-gfx-plot-mark
 
-tensor-gfx-plot-mark is a Dart project for graphics. It focuses on this technical goal: Design a Dart verification harness for plot systems, covering security rule linting, safe and unsafe fixtures, and failure-oriented tests.
+`tensor-gfx-plot-mark` is a Dart project for Graphics. It turns design a Dart verification harness for plot systems, covering security rule linting, safe and unsafe fixtures, and failure-oriented tests into a small local model with readable fixtures and a direct verification command.
 
-## Why it exists
+## Reading Tensor Gfx Plot Mark
 
-Small engineering tools are easiest to trust when their rules are explicit, testable, and cheap to run locally. This repository packages a focused model with fixture data and a local verification path so behavior can be reviewed without external services.
+Start with the README, then open `metadata/project.json` to check the constants behind the examples. After that, `fixtures/cases.csv` shows the compact path and `examples/extended_cases.csv` gives a wider look at the same rule.
 
-## Features
+## What It Does
 
-- Deterministic policy scoring over fixture scenarios.
-- Clear accept or review decisions based on a documented threshold.
-- A command-line or local test path for quick validation.
-- Golden fixture data for repeatable checks.
-- Minimal dependencies and a compact project layout.
+- Includes extended examples for render inputs, including `recovery` and `degraded`.
+- Documents stable output tradeoffs in `docs/operations.md`.
+- Runs locally with a single verification command and no external credentials.
+- Stores project constants and verification metadata in `metadata/project.json`.
+- Adds a repository audit script that checks structure before running the language verifier.
 
-## Architecture Notes
+## Purpose
 
-The core module exposes a small scoring API. Inputs are simple numeric signals: demand, capacity, latency, risk, and weight. The score uses a threshold of 161, risk penalty 6, latency penalty 4, and weight bonus 3. Tests exercise the public API against the fixture cases in `fixtures/cases.csv`.
+This is not a wrapper around a service. It is a self-contained project that shows how the model behaves when demand, capacity, latency, risk, and weight move in different directions.
 
-## Setup
+## Files Worth Reading
 
-Install the Dart toolchain and run commands from the repository root.
+- `lib`: library code
+- `tests`: verification harness
+- `fixtures`: compact golden scenarios
+- `examples`: expanded scenario set
+- `metadata`: project constants and verification metadata
+- `docs`: operations and extension notes
+- `scripts`: local verification and audit commands
+
+## Design Sketch
+
+The core is a scoring model over demand, capacity, latency, risk, and weight. That keeps geometry data, layout fixtures, and render inputs in one explicit decision path. The threshold is 161, with risk penalty 6, latency penalty 4, and weight bonus 3. The Dart project uses a small library and assertion script, avoiding package dependencies for verification.
 
 ## Usage
 
@@ -28,16 +38,31 @@ Install the Dart toolchain and run commands from the repository root.
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1
 ```
 
-The verification script builds or runs the project and checks the fixture decisions.
+This runs the language-level build or test path against the compact fixture set.
 
-## Tests
+## Fixture Notes
+
+`examples/extended_cases.csv` adds six named cases. I kept the names plain so failures are easy to read in a terminal: baseline, pressure, surge, degraded, recovery, and boundary.
+
+## Verification
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/audit.ps1
 ```
 
-## Limitations And Roadmap
+The audit command checks repository structure and README constraints before it delegates to the verifier.
 
-- The fixture set is intentionally small so it can be audited by hand.
-- Future work could add richer domain-specific input adapters.
-- The model is a local demonstration and does not claim production use.
+## Limits
+
+The fixture set is deliberately small. That keeps the review surface clear, but it also means the model should not be treated as a complete domain simulator.
+
+## Next Directions
+
+- Split the scoring constants into a typed configuration object and validate it before use.
+- Add a comparison mode that shows how decisions change when one signal is adjusted.
+- Add a loader for `examples/extended_cases.csv` and promote selected cases into the language test suite.
+- Add one more graphics fixture that focuses on a malformed or borderline input.
+
+## Setup
+
+The only required setup is the local Dart toolchain. After cloning, stay in the repo root so fixture paths resolve correctly.
