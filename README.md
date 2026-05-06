@@ -1,36 +1,29 @@
 # tensor-gfx-plot-mark
 
-`tensor-gfx-plot-mark` is a Dart project for Graphics. It turns design a Dart verification harness for plot systems, covering security rule linting, safe and unsafe fixtures, and failure-oriented tests into a small local model with readable fixtures and a direct verification command.
+`tensor-gfx-plot-mark` explores graphics with a small Dart codebase and local fixtures. The technical goal is to design a Dart verification harness for plot systems, covering security rule linting, safe and unsafe fixtures, and failure-oriented tests.
 
-## Reading Tensor Gfx Plot Mark
+## Project Rationale
 
-Start with the README, then open `metadata/project.json` to check the constants behind the examples. After that, `fixtures/cases.csv` shows the compact path and `examples/extended_cases.csv` gives a wider look at the same rule.
+This is intentionally local and self-contained so it can be inspected without credentials, services, or seeded history.
 
-## What It Does
+## Tensor Gfx Plot Mark Review Notes
 
-- Includes extended examples for render inputs, including `recovery` and `degraded`.
-- Documents stable output tradeoffs in `docs/operations.md`.
-- Runs locally with a single verification command and no external credentials.
-- Stores project constants and verification metadata in `metadata/project.json`.
-- Adds a repository audit script that checks structure before running the language verifier.
+The first comparison I would make is `geometry span` against `atlas pressure` because it shows where the rule is most opinionated.
 
-## Purpose
+## Feature Set
 
-This is not a wrapper around a service. It is a self-contained project that shows how the model behaves when demand, capacity, latency, risk, and weight move in different directions.
+- `fixtures/domain_review.csv` adds cases for geometry span and atlas pressure.
+- `metadata/domain-review.json` records the same cases in structured form.
+- `config/review-profile.json` captures the read order and the two review questions.
+- `examples/tensor-gfx-plot-walkthrough.md` walks through the case spread.
+- The Dart code includes a review path for `geometry span` and `atlas pressure`.
+- `docs/field-notes.md` explains the strongest and weakest cases.
 
-## Files Worth Reading
+## Architecture
 
-- `lib`: library code
-- `tests`: verification harness
-- `fixtures`: compact golden scenarios
-- `examples`: expanded scenario set
-- `metadata`: project constants and verification metadata
-- `docs`: operations and extension notes
-- `scripts`: local verification and audit commands
+The fixture data drives the tests. The code stays thin, while `metadata/domain-review.json` and `config/review-profile.json` explain what each case is meant to protect.
 
-## Design Sketch
-
-The core is a scoring model over demand, capacity, latency, risk, and weight. That keeps geometry data, layout fixtures, and render inputs in one explicit decision path. The threshold is 161, with risk penalty 6, latency penalty 4, and weight bonus 3. The Dart project uses a small library and assertion script, avoiding package dependencies for verification.
+The Dart implementation avoids hidden state so fixture changes are easy to reason about.
 
 ## Usage
 
@@ -38,31 +31,10 @@ The core is a scoring model over demand, capacity, latency, risk, and weight. Th
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1
 ```
 
-This runs the language-level build or test path against the compact fixture set.
+## Test Command
 
-## Fixture Notes
+The same command runs the local verification path. The highest-scoring domain case is `baseline` at 206, which lands in `ship`. The most cautious case is `stress` at 112, which lands in `watch`.
 
-`examples/extended_cases.csv` adds six named cases. I kept the names plain so failures are easy to read in a terminal: baseline, pressure, surge, degraded, recovery, and boundary.
+## Next Improvements
 
-## Verification
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/audit.ps1
-```
-
-The audit command checks repository structure and README constraints before it delegates to the verifier.
-
-## Limits
-
-The fixture set is deliberately small. That keeps the review surface clear, but it also means the model should not be treated as a complete domain simulator.
-
-## Next Directions
-
-- Split the scoring constants into a typed configuration object and validate it before use.
-- Add a comparison mode that shows how decisions change when one signal is adjusted.
-- Add a loader for `examples/extended_cases.csv` and promote selected cases into the language test suite.
-- Add one more graphics fixture that focuses on a malformed or borderline input.
-
-## Setup
-
-The only required setup is the local Dart toolchain. After cloning, stay in the repo root so fixture paths resolve correctly.
+No external service is required. A deeper version would add more negative cases and a clearer boundary around invalid input.

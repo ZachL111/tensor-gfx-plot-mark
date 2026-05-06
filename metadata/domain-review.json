@@ -1,0 +1,73 @@
+{
+  "repo": "tensor-gfx-plot-mark",
+  "language": "Dart",
+  "category": "Graphics",
+  "goal": "Design a Dart verification harness for plot systems, covering security rule linting, safe and unsafe fixtures, and failure-oriented tests.",
+  "review_model": {
+    "terms": [
+      "geometry span",
+      "atlas pressure",
+      "shader drift",
+      "render budget"
+    ],
+    "lanes": [
+      "ship",
+      "watch",
+      "hold"
+    ],
+    "score": "signal * 2 + slack + confidence - drag * 3",
+    "purpose": "surface the domain-specific cases that need the most careful review"
+  },
+  "cases": [
+    {
+      "name": "baseline",
+      "focus": "geometry span",
+      "signal": 80,
+      "slack": 22,
+      "drag": 19,
+      "confidence": 81,
+      "score": 206,
+      "lane": "ship"
+    },
+    {
+      "name": "stress",
+      "focus": "atlas pressure",
+      "signal": 53,
+      "slack": 33,
+      "drag": 31,
+      "confidence": 66,
+      "score": 112,
+      "lane": "watch"
+    },
+    {
+      "name": "edge",
+      "focus": "shader drift",
+      "signal": 78,
+      "slack": 33,
+      "drag": 25,
+      "confidence": 62,
+      "score": 176,
+      "lane": "ship"
+    },
+    {
+      "name": "recovery",
+      "focus": "render budget",
+      "signal": 63,
+      "slack": 31,
+      "drag": 14,
+      "confidence": 49,
+      "score": 164,
+      "lane": "ship"
+    },
+    {
+      "name": "stale",
+      "focus": "geometry span",
+      "signal": 58,
+      "slack": 51,
+      "drag": 13,
+      "confidence": 58,
+      "score": 186,
+      "lane": "ship"
+    }
+  ]
+}
